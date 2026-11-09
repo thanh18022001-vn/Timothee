@@ -1,0 +1,21 @@
+awk '
+NR==FNR {
+    list[$1] = 1
+    order[++n] = $1
+    next
+}
+{
+    for (i=1; i<=NF; i++) {
+        if ($i in list) {
+            found[$i] = 1
+        }
+    }
+}
+END {
+    for (i=1; i<=n; i++) {
+        if (order[i] in found) {
+            print order[i]
+        }
+    }
+}
+' list.txt *.cdl
