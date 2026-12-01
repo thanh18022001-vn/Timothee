@@ -27,8 +27,8 @@ awk 'NR==FNR {a[NR]=$0; next} {print "LAYOUT TEXT \"" a[FNR] "\" " $0 " pin top"
 #!/bin/bash
 
 # Check input arguments
-if [ $# -ne 2 ]; then
-    echo "Usage: $0 file_a file_b"
+if [ $# -ne 3 ]; then
+    echo "Usage: $0 file_a file_b output_file"
     exit 1
 fi
 
@@ -47,7 +47,7 @@ if [ ! -f "$FILE_B" ]; then
 fi
 
 # Automatically generate output filename
-FILE_C="file_c.txt"
+FILE_C="$3"
 
 # Combine two files
 awk 'NR==FNR {a[NR]=$0; next} {print "LAYOUT TEXT \"" a[FNR] "\" " $0 " pin top"}' "$FILE_A" "$FILE_B" > "$FILE_C"
