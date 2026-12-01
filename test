@@ -20,3 +20,36 @@ END {
 }
 ' list.txt *.cdl
 awk 'NR==FNR {a[NR]=$0; next} {print "LAYOUT TEXT \"" a[FNR] "\" " $0 " pin top"}' a.txt b.txt > c.txt
+
+
+
+
+#!/bin/bash
+
+# Check input arguments
+if [ $# -ne 2 ]; then
+    echo "Usage: $0 file_a file_b"
+    exit 1
+fi
+
+FILE_A="$1"
+FILE_B="$2"
+
+# Check whether input files exist
+if [ ! -f "$FILE_A" ]; then
+    echo "Error: File A does not exist: $FILE_A"
+    exit 1
+fi
+
+if [ ! -f "$FILE_B" ]; then
+    echo "Error: File B does not exist: $FILE_B"
+    exit 1
+fi
+
+# Automatically generate output filename
+FILE_C="file_c.txt"
+
+# Combine two files
+awk 'NR==FNR {a[NR]=$0; next} {print "LAYOUT TEXT \"" a[FNR] "\" " $0 " pin top"}' "$FILE_A" "$FILE_B" > "$FILE_C"
+
+echo "Successfully generated: $FILE_C"
