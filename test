@@ -19,3 +19,4 @@ END {
     }
 }
 ' list.txt *.cdl
+awk 'NR==FNR {a[NR]=$0; next} {print "LAYOUT TEXT \"" a[FNR] "\" " $0 " pin top"}' a.txt b.txt > c.txt
