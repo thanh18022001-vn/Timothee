@@ -72,3 +72,12 @@ FILE_C="$3"
 awk 'NR==FNR {a[NR]=$0; next} {print "LAYOUT TEXT \"" a[FNR] "\" " $0 " pin top"}' "$FILE_A" "$FILE_B" > "$FILE_C"
 
 echo "Successfully generated: $FILE_C"
+########
+#!/bin/bash
+
+INPUT="$1"
+OUTPUT="$2"
+
+awk '{printf "%s %.2f\n", $1, $2 + 14.04}' "$INPUT" > "$OUTPUT"
+
+echo "Successfully generated: $OUTPUT"
