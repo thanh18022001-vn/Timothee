@@ -1,26 +1,45 @@
-awk '
-NR==FNR {
-    list[$1] = 1
-    order[++n] = $1
-    next
-}
-{
-    for (i=1; i<=NF; i++) {
-        if ($i in list) {
-            found[$i] = 1
-        }
-    }
-}
-END {
-    for (i=1; i<=n; i++) {
-        if (order[i] in found) {
-            print order[i]
-        }
-    }
-}
-' list.txt *.cdl
-awk 'NR==FNR {a[NR]=$0; next} {print "LAYOUT TEXT \"" a[FNR] "\" " $0 " pin top"}' a.txt b.txt > c.txt
 
+#!/bin/bash
+
+# Check input arguments
+if [ $# -ne 3 ]; then
+    echo "Usage: $0 file_a file_b output_file"
+    exit 1
+fi
+
+FILE_A="$1"
+FILE_B="$2"
+
+# Check input files
+if [ ! -f "$FILE_A" ]; then
+    echo "Error: File A does not exist: $FILE_A"
+    exit 1
+fi
+
+if [ ! -f "$FILE_B" ]; then
+    echo "Error: File B does not exist: $FILE_B"
+    exit 1
+fi
+
+# Output filename
+FILE_C="$3"
+
+# Look up values from File B based on File A
+awk '
+    NR==FNR {
+        value[$1]=$2
+        next
+    }
+    {
+        if ($1 in value) {
+            print value[$1]
+        } else {
+            print "WARNING: " $1 " not found in File B" > "/dev/stderr"
+        }
+    }
+' "$FILE_B" "$FILE_A" > "$FILE_C"
+
+echo "Successfully generated: $FILE_C"
 
 
 
